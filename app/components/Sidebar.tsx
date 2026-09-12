@@ -103,7 +103,8 @@ export const navItem: NavItem[] = [
     label: "Score Cards",
   },
   {
-    href: "https://nfwp.gov.ng",
+    // href: "https://nfwp.gov.ng",
+    href: "https://datastudio.google.com/u/0/reporting/d05fbefc-d7b4-49d3-8788-c898e0fc598d/page/p_v25orvk5yd",
     external: true,
     icon: <FaProjectDiagram />,
     label: "NFWP-SU",
