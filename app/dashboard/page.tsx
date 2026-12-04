@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { pageMetadata } from "@/app/lib/seo";
+
+export const metadata = pageMetadata("/dashboard");
 
 export default function DashboardPage() {
   return (
@@ -20,12 +23,12 @@ export default function DashboardPage() {
 
           {/* Text Section */}
           <div className="w-full md:w-1/2">
-            <p className="text-ngf-green font-bold text-2xl leading-tight text-center md:text-left sm:text-3xl lg:text-5xl">
+            <h1 className="text-ngf-green font-bold text-2xl leading-tight text-center md:text-left sm:text-3xl lg:text-5xl">
               Women <br />
               Economic <br />
               Empowerment <br />
               (WEE)
-            </p>
+            </h1>
           </div>
 
           {/* Image Section */}

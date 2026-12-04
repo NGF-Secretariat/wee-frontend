@@ -52,7 +52,7 @@ const stateLogos: Record<string, string> = {
   "Federal Capital Territory": "/map/NGFC.svg", // Federal Capital Territory (Abuja)
 };
 
-const metadata: Metadata = {
+const _unusedMetadata: Metadata = {
   title: "NGF Health Desk",
   description: "Created by Opemipo Alomaja",
 };
