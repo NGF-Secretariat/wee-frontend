@@ -71,10 +71,13 @@ export default function DashboardLayout({
 
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster position="top-right" toastOptions={{ className: "glass-strong", style: { background: "rgba(255,255,255,.7)", backdropFilter: "blur(16px)", borderRadius: "16px" } }} />
+      <div className="liquid-bg" aria-hidden="true">
+        <span className="blob b1" /><span className="blob b2" /><span className="blob b3" /><span className="blob b4" />
+      </div>
 
       <div
-        className="flex min-h-screen bg-ngfGreen transition-all duration-300 ease-in-out"
+        className="relative flex min-h-screen transition-all duration-300 ease-in-out"
         style={{ "--sidebar-width": `${contentMargin}px` } as any}
       >
         {/* Sidebar */}
@@ -83,7 +86,7 @@ export default function DashboardLayout({
           onMouseEnter={() => collapsed && setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           className={`
-            fixed left-0 top-0 h-full z-40 transition-all duration-300 bg-white shadow
+            fixed left-0 top-0 h-full z-40 transition-all duration-300 p-0 md:p-3
             ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0
           `}
           style={{ width: sidebarWidth }}
@@ -98,13 +101,13 @@ export default function DashboardLayout({
         </div>
 
         {/* Main area */}
-        <div className="flex bg-[#ecf1ec] flex-col flex-1 transition-all duration-300 ease-in-out md:ml-[var(--sidebar-width)]">
+        <div className="relative z-10 glass-scope flex flex-col flex-1 transition-all duration-300 ease-in-out md:ml-[var(--sidebar-width)]">
           <TopbarFiltersProvider>
             <TopbarWithFilters
               collapsed={collapsed}
               onToggleSidebar={() => setMobileOpen((o) => !o)}
             />
-            <main className="p-4">{children}</main>
+            <main className="p-4 md:p-6">{children}</main>
           </TopbarFiltersProvider>
         </div>
       </div>

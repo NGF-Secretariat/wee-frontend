@@ -111,7 +111,7 @@ const Topbar: React.FC<TopbarProps> = ({
 
 
   return (
-    <div className="w-full bg-[#F5F7FA] border-b px-4 py-4">
+    <div className="sticky top-0 z-30 px-4 md:px-6 pt-3"><div className="glass-strong glass-shine rounded-3xl px-4 py-4">
 
       {/* GRID CONTAINER */}
       <div className="grid grid-cols-3 gap-4 items-center">
@@ -121,7 +121,7 @@ const Topbar: React.FC<TopbarProps> = ({
           {onToggleSidebar && (
             <button
               onClick={onToggleSidebar}
-              className="md:hidden p-2 text-gray-600 hover:bg-gray-200 rounded-md"
+              className="md:hidden p-2 text-gray-600 hover:bg-white/60 rounded-xl"
               aria-label="Toggle Menu"
             >
               <FaBars size={24} />
@@ -138,7 +138,7 @@ const Topbar: React.FC<TopbarProps> = ({
 
                 onStateChange?.(value);
               }}
-              className="bg-[#dadcde] text-black border border-[#dadcde] text-sm px-3 py-2 rounded-full cursor-pointer"
+              className="glass-pill text-slate-800 text-sm px-4 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-emerald-400/50"
             >
               <option value="">Filter By State</option>
               {state.map((item) => (
@@ -156,7 +156,7 @@ const Topbar: React.FC<TopbarProps> = ({
                 setSelectedYear(value);
                 onYearChange?.(value);
               }}
-              className="bg-[#dadcde] text-black border border-[#dadcde] text-sm px-3 py-2 rounded-full cursor-pointer"
+              className="glass-pill text-slate-800 text-sm px-4 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-emerald-400/50"
             >
               {years.map((year) => (
                 <option key={year} value={year}>
@@ -169,46 +169,49 @@ const Topbar: React.FC<TopbarProps> = ({
 
         {/* COLUMN 2 — CENTER INFO */}
         <div className="flex flex-col items-center justify-center text-center">
-          <p className="text-black font-bold text-sm md:text-xl line-clamp-1">{topBarTitle}</p>
-          <p className="text-xs md:text-lg text-black italic line-clamp-1">{currentDate}</p>
+          <p className="font-bold text-sm md:text-xl bg-gradient-to-r from-emerald-800 via-ngf-green to-sky-800 bg-clip-text text-transparent line-clamp-1">{topBarTitle}</p>
+          <p className="text-xs md:text-base text-slate-500 italic line-clamp-1">{currentDate}</p>
         </div>
 
         {/* COLUMN 3 — User + Filters (Hidden on mobile) */}
         <div className="hidden md:flex flex-col items-end gap-3">
           {/* User */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 bg-green-600 text-white text-sm px-3 py-3 rounded-full">
+            {/* State pill */}
+            <div className="flex items-center gap-2 bg-gradient-to-r from-[#0B3D17] to-[#017F01] text-white text-sm font-semibold px-3.5 py-1.5 rounded-full shadow-[0_6px_16px_-6px_rgba(11,61,23,0.45)] ring-1 ring-white/20">
               <Image
                 src={'/svg/globe.svg'}
                 alt={selectedState}
-                width={20}
-                height={20}
-                className="object-contain invert brightness-0 animate-pulse"
+                width={18}
+                height={18}
+                className="object-contain brightness-0 invert"
               />
-              {selectedState || "select a State"}
-              {selectedCompareStates.length > 0 ?
+              {selectedState || "Select a State"}
+              {selectedCompareStates.length > 0 && (
+                <span className="ml-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
+                  +{selectedCompareStates.length}
+                </span>
+              )}
+            </div>
+
+            {/* Map tile */}
+            <div className="map-crisp w-14 h-14 flex items-center justify-center bg-gradient-to-br from-[#0B3D17] to-[#017F01] border border-emerald-950/15 rounded-2xl shadow-[0_6px_16px_-6px_rgba(11,61,23,0.4)] p-1 overflow-hidden">
+              {selectedCompareStates.length > 0 ? (
                 <NigeriaMap
                   choroplethData={{
                     ...(selectedCompareStates.reduce((acc, s) => ({ ...acc, [s]: 2 }), {})),
-                    [selectedState]: 2
+                    [selectedState]: 2,
                   }}
-                  // theme={{
-                  //   defaultFill: "#000000",
-                  //   selectedFill: "#00a63d",
-                  //   strokeColor: "#00a63d",
-                  //   strokeWidth: 10,
-                  // }}
-                  colorScale={["#00a63d", "#8fce00", "#b6e35a"]}// default, compare, selected
-                  containerStyle={{ width: "60px", height: "60px" }}
+                  colorScale={["#ffffff", "#b6e35a", "#3DFFA0"]}
+                  containerStyle={{ width: "48px", height: "48px", background: "transparent" }}
                 />
-                : <StateMap stateId={stateId}
-                  containerStyle={{ width: "50px", height: "50px", backgroundColor: "#d0fae5", borderRadius: "50%" }}
-                  theme={{
-                    defaultFill: "#00a63d",
-                    strokeWidth: 2,
-                  }}
-                />}
-
+              ) : (
+                <StateMap
+                  stateId={stateId}
+                  containerStyle={{ width: "48px", height: "48px", background: "transparent" }}
+                  theme={{ defaultFill: "#ffffff", strokeWidth: 1 }}
+                />
+              )}
             </div>
 
             {/* {StateLogo && (
@@ -225,6 +228,7 @@ const Topbar: React.FC<TopbarProps> = ({
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

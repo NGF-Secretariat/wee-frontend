@@ -63,3 +63,184 @@ body.body-jakarta {
     @apply text-black dark:text-white;
   }
 }
+/* ==========================================================
+   LIQUID GLASS DESIGN SYSTEM
+   ========================================================== */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-strong: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(15, 43, 76, 0.10), 0 1.5px 0 rgba(255, 255, 255, 0.7) inset;
+  --glass-blur: 22px;
+}
+
+/* Animated liquid backdrop */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(135deg, #eef7f1 0%, #e7f0f7 45%, #f3f7ec 100%);
+}
+.liquid-bg .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  animation: liquid-float 22s ease-in-out infinite alternate;
+}
+.liquid-bg .blob.b1 { width: 520px; height: 520px; background: #3dffa0; top: -120px; left: 10%; }
+.liquid-bg .blob.b2 { width: 460px; height: 460px; background: #06923e; bottom: -140px; right: 5%; opacity: .35; animation-duration: 28s; }
+.liquid-bg .blob.b3 { width: 420px; height: 420px; background: #7cc6ff; top: 35%; left: 45%; opacity: .35; animation-duration: 34s; }
+.liquid-bg .blob.b4 { width: 360px; height: 360px; background: #c6f36b; bottom: 10%; left: -80px; opacity: .4; animation-duration: 26s; }
+@keyframes liquid-float {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 50% 45% 55% 50%; }
+  50%  { transform: translate(60px, -40px) scale(1.12) rotate(40deg); border-radius: 40% 60% 45% 55%; }
+  100% { transform: translate(-50px, 50px) scale(0.95) rotate(-20deg); border-radius: 55% 45% 60% 40%; }
+}
+
+/* Core glass surfaces */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+/* Liquid specular highlight */
+.glass-shine { position: relative; isolation: isolate; }
+.glass-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 70%, rgba(255,255,255,.25) 100%);
+  z-index: -1;
+}
+.glass-pill {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 14px rgba(15, 43, 76, 0.08), inset 0 1px 0 rgba(255,255,255,.8);
+  transition: all .25s ease;
+}
+.glass-pill:hover { background: rgba(255,255,255,.72); transform: translateY(-1px); }
+.glass-green {
+  background: linear-gradient(135deg, rgba(6,146,62,.92), rgba(15,138,69,.78));
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 8px 24px rgba(6,146,62,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* Sidebar nav items */
+.glass-nav-item { transition: all .25s ease; border: 1px solid transparent; }
+.glass-nav-item:hover {
+  background: rgba(255,255,255,.55);
+  border-color: rgba(255,255,255,.8);
+  box-shadow: 0 4px 14px rgba(6,146,62,.12);
+  color: #06923e;
+}
+.glass-nav-active {
+  background: linear-gradient(135deg, rgba(6,146,62,.95), rgba(61,255,160,.65)) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.5) !important;
+  box-shadow: 0 8px 22px rgba(6,146,62,.35), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* Auto-glassify existing solid cards inside the dashboard content */
+.glass-scope .bg-white,
+.glass-scope .bg-\[\#F0FDF4\],
+.glass-scope .bg-\[\#f9fbf8\],
+.glass-scope .bg-\[\#f0f4ee\],
+.glass-scope .bg-\[\#e4eddf\] {
+  background-color: var(--glass-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-color: var(--glass-border);
+}
+.glass-scope .bg-white.rounded-2xl,
+.glass-scope .bg-white.rounded-xl,
+.glass-scope .bg-white.rounded-lg {
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.glass-scope .bg-white.rounded-2xl:hover,
+.glass-scope .bg-white.rounded-xl:hover {
+  box-shadow: 0 14px 40px rgba(15, 43, 76, 0.14), 0 1.5px 0 rgba(255,255,255,.8) inset;
+}
+.glass-scope table thead { background: rgba(255,255,255,.35); }
+.glass-scope table tr { transition: background .2s; }
+.glass-scope table tbody tr:hover { background: rgba(255,255,255,.45); }
+.glass-scope select,
+.glass-scope input {
+  background-color: rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255,255,255,.8);
+}
+
+/* Recharts tooltips & leaflet controls */
+.recharts-default-tooltip {
+  background: rgba(255,255,255,.7) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--glass-shadow);
+}
+.leaflet-container { border-radius: 1rem; background: transparent !important; }
+.leaflet-bar a, .leaflet-control {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Fancy scrollbar */
+* { scrollbar-width: thin; scrollbar-color: rgba(6,146,62,.35) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(6,146,62,.3); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-bg .blob { animation: none; }
+}
+
+@media (min-width: 768px) {
+  .sidebar-glass {
+    background: var(--glass-bg-strong) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+}
+@media (max-width: 767px) {
+  .sidebar-glass {
+    background: linear-gradient(160deg, rgba(6,146,62,.9), rgba(11,122,58,.82)) !important;
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+}
+
+/* Keep topbar mini-maps razor sharp (no blur layers / resampling) */
+.map-crisp, .map-crisp * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none;
+}
+.map-crisp svg {
+  shape-rendering: geometricPrecision;
+  image-rendering: -webkit-optimize-contrast;
+  transform: none !important;
+}
+.map-crisp svg path { vector-effect: non-scaling-stroke; }
+.map-crisp img.animate-pulse { filter: brightness(0) invert(1); }

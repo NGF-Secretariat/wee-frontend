@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTopbarFilters } from "@/app/context/TopbarFiltersContext";
 import {
   AVAILABLE_YEARS,
@@ -27,19 +27,17 @@ const DEFAULT_STATE = "Lagos";
 const ROWS_PER_PAGE = 12;
 
 type ViewMode = "cards" | "charts" | "table" | "compare";
-type PillarSelection = PillarId | "overview";
+export type PillarSelection = PillarId | "overview";
 
-export function DataDashboard() {
+export const pillarRoute = (pillar: PillarSelection) =>
+  pillar === "overview" ? "/dashboard/overview" : `/dashboard/${pillar}`;
+
+export function DataDashboard({ pillar = "overview" }: { pillar?: PillarSelection }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { selectedState, selectedYear, setSelectedState, selectedCompareStates, setSelectedCompareStates } = useTopbarFilters();
   const [viewMode, setViewMode] = useState<ViewMode>("cards");
   const [tablePage, setTablePage] = useState(1);
-  const pillarParam = searchParams.get("pillar");
-  const validPillarIds = new Set(["overview", ...GENDER_DASHBOARD_META.pillars.map((item) => item.id)]);
-  const selectedPillar: PillarSelection = validPillarIds.has(pillarParam as PillarSelection)
-    ? (pillarParam as PillarSelection)
-    : "overview";
+  const selectedPillar: PillarSelection = pillar;
 
   const activeState = useMemo(() => {
     const normalized = normalizeTopbarState(selectedState);
@@ -114,7 +112,7 @@ export function DataDashboard() {
 
   const resetTablePage = () => setTablePage(1);
   const handlePillarSelect = (pillar: PillarSelection) => {
-    router.push(`/dashboard/data?pillar=${pillar}`);
+    router.push(pillarRoute(pillar));
     resetTablePage();
   };
 

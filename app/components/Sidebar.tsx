@@ -26,8 +26,8 @@ const cn = (...classes: (string | undefined | false)[]) =>
 export interface NavItem {
   href?: string;
   external?: boolean;
-  matchPath?: string;
-  pillar?: string;
+  /** Exact paths that should mark this item active (defaults to href + sub-routes) */
+  matchPaths?: string[];
   icon: React.ReactNode;
   label: string;
   roles?: string[];
@@ -41,64 +41,47 @@ export const EducationIcon = "/svg/eduIcon.svg";
 export const navItem: NavItem[] = [
   {
     href: "/dashboard",
-    matchPath: "/dashboard/data",
-    pillar: "overview",
+    matchPaths: ["/dashboard", "/dashboard/overview"],
     icon: <FaTachometerAlt />,
     label: "Dashboard",
   },
   {
-    href: "/dashboard/data?pillar=econ",
-    matchPath: "/dashboard/data",
-    pillar: "econ",
+    href: "/dashboard/econ",
     icon: <FaChartLine />,
     label: "Economic Participation",
   },
   {
-    href: "/dashboard/data?pillar=edu",
-    matchPath: "/dashboard/data",
-    pillar: "edu",
+    href: "/dashboard/edu",
     icon: <FaGraduationCap />,
     label: "Education and Training",
   },
   {
-    href: "/dashboard/data?pillar=soc",
-    matchPath: "/dashboard/data",
-    pillar: "soc",
+    href: "/dashboard/soc",
     icon: <FaUsers />,
     label: "Sociocultural",
   },
   {
-    href: "/dashboard/data?pillar=health",
-    matchPath: "/dashboard/data",
-    pillar: "health",
+    href: "/dashboard/health",
     icon: <FaHeartbeat />,
     label: "Health",
   },
   {
-    href: "/dashboard/data?pillar=pol",
-    matchPath: "/dashboard/data",
-    pillar: "pol",
+    href: "/dashboard/pol",
     icon: <FaFistRaised />,
     label: "Political empowerment",
   },
   {
-    href: "/dashboard/data?pillar=legal",
-    matchPath: "/dashboard/data",
-    pillar: "legal",
+    href: "/dashboard/legal",
     icon: <FaBalanceScale />,
     label: "Legal",
   },
   {
-    href: "/dashboard/data?pillar=data",
-    matchPath: "/dashboard/data",
-    pillar: "data",
+    href: "/dashboard/data",
     icon: <FaDatabase />,
     label: "Data",
   },
   {
     href: "/dashboard/score-card",
-    matchPath: "/dashboard/score-card",
-    pillar: "score-cards",
     icon: <FaTachometerAlt />,
     label: "Score Cards",
   },
@@ -132,10 +115,11 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const pathname = usePathname();
-  const activePillar =
-    typeof window !== "undefined"
-      ? new URLSearchParams(window.location.search).get("pillar")
-      : null;
+  const isPathActive = (item: NavItem) => {
+    if (!item.href || item.external) return false;
+    if (item.matchPaths) return item.matchPaths.includes(pathname);
+    return pathname === item.href || pathname.startsWith(item.href + "/");
+  };
 
   const closeMobile = useCallback(() => {
     setMobileOpen(false);
@@ -152,7 +136,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <button
           aria-label="Close sidebar"
           onClick={closeMobile}
-          className="md:hidden fixed top-4 right-4 z-50 bg-white text-ngf-green p-2 rounded shadow-lg"
+          className="md:hidden fixed top-4 right-4 z-50 glass-strong text-ngf-green p-2 rounded-xl"
         >
           <FaTimes size={24} />
         </button>
@@ -162,8 +146,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div
         aria-label="Sidebar"
         className={cn(
-          "h-full min-h-screen relative transition-all duration-300 border-r shadow-2xl z-40",
-          "bg-ngf-green text-white md:bg-white md:text-black",
+          "h-full min-h-screen md:min-h-0 relative transition-all duration-300 z-40 md:rounded-3xl glass-shine",
+          "bg-ngf-green text-white sidebar-glass md:text-slate-800",
           isViewCollapsed ? "w-20" : "w-64 min-w-[256px]",
         )}
       >
@@ -171,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <button
           aria-label={isViewCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           onClick={() => setCollapsed(!collapsed)}
-          className="hidden md:flex items-center justify-center absolute top-4 right-[-16px] text-white bg-ngf-green border border-white rounded-full w-8 h-8 z-50 shadow"
+          className="hidden md:flex items-center justify-center absolute top-4 right-[-16px] text-white glass-green rounded-full w-8 h-8 z-50 hover:scale-110 transition-transform"
         >
           {isViewCollapsed ? <FaChevronRight /> : <FaChevronLeft />}
         </button>
@@ -202,7 +186,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     {/* Parent item */}
                     <button
                       onClick={() => toggleExpand(item.label)}
-                      className="w-full flex items-center justify-between p-2 rounded hover:bg-ngf-green-dark hover:text-[#ecfdf3] cursor-pointer "
+                      className="w-full flex items-center justify-between p-2.5 rounded-xl glass-nav-item cursor-pointer "
                     >
                       <div className="flex items-center space-x-2">
                         {typeof item.icon === "string" ? (
@@ -241,7 +225,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             <Link
                               key={child.label}
                               href={child.href!}
-                              className={`p-2 rounded flex items-center space-x-2 hover:bg-ngf-green-dark hover:text-[#ecfdf3] ${isActive ? "bg-ngf-green-light text-[#f0fdf4]" : ""
+                              className={`p-2.5 my-0.5 rounded-xl flex items-center space-x-2 glass-nav-item ${isActive ? "glass-nav-active" : ""
                                 }`}
                               onClick={closeMobile}
                             >
@@ -268,20 +252,14 @@ const Sidebar: React.FC<SidebarProps> = ({
               }
 
               // Normal single item
-              const isActive = item.href
-                ? !item.external &&
-                ((item.matchPath
-                  ? pathname === item.matchPath
-                  : pathname === item.href || pathname.startsWith(item.href + "/")) &&
-                  (item.pillar ? activePillar === item.pillar : true))
-                : false;
+              const isActive = isPathActive(item);
               return (
                 <Link
                   key={item.label}
                   href={item.href!}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  className={`p-2 rounded flex items-center space-x-2 hover:bg-ngf-green-dark hover:text-[#ecfdf3] ${isActive ? "bg-ngf-green-light text-[#f0fdf4]" : ""}`}
+                  className={`p-2.5 my-0.5 rounded-xl flex items-center space-x-2 glass-nav-item ${isActive ? "glass-nav-active" : ""}`}
                   onClick={closeMobile}
                 >
                   {typeof item.icon === "string" ? (
@@ -313,7 +291,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <div
           aria-hidden="true"
           onClick={closeMobile}
-          className="fixed inset-0 bg-black bg-opacity-40 z-30 md:hidden"
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-30 md:hidden"
         />
       )}
     </>
